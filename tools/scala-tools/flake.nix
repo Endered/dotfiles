@@ -10,31 +10,6 @@
   outputs = { self, nixpkgs, sbt }:
     let
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
-      my-sn-bindgen = pkgs.stdenv.mkDerivation {
-        pname = "sn-bindgen";
-        version = "0.4.4";
-        src = pkgs.fetchurl {
-          url = "https://github.com/indoorvivants/sn-bindgen/releases/download/v0.4.4/sn-bindgen-x86_64-pc-linux";
-          sha256 = "sha256-z05m0cwM9ubrOiMKXZUKQqR9f9drtEY0owN+4dL+sqM=";
-        };
-
-        dontUnpack = true;
-
-        buildInputs = [
-          pkgs.llvmPackages_17.libclang
-        ];
-
-        nativeBuildInpust = [
-        ];
-
-        installPhase = ''
-          install -D -m 0755 $src $out/bin/sn-bindgen
-          patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $out/bin/sn-bindgen
-          patchelf --replace-needed libclang-17.so.17 libclang.so.17 $out/bin/sn-bindgen
-          patchelf --set-rpath ${pkgs.lib.makeLibraryPath [pkgs.llvmPackages_17.libclang]} $out/bin/sn-bindgen
-        '';
-        debug = true;
-      };
       scala-tools = sbt.mkSbtDerivation.x86_64-linux {
         pname = "scala-tools";
         version = "0.0.1";
@@ -71,7 +46,6 @@
         ln -s ${scala-tools}/bin/scala-tools $out/bin/my-cpu-measure-tool
         ln -s ${scala-tools}/bin/scala-tools $out/bin/sound-changer
         ln -s ${scala-tools}/bin/scala-tools $out/bin/bluetooth-battery-watcher
-        ln -s ${my-sn-bindgen}/bin/sn-bindgen $out/bin/sn-bindgen
       '';
     };
 }
