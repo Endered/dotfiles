@@ -62,12 +62,7 @@ in
       graalvmPackages.graalvm-ce-musl
       (pkgs.writeShellScriptBin "metals"
         ''exec ${pkgs.emacs-lsp-booster}/bin/emacs-lsp-booster --disable-bytecode -- ${my-metals}/bin/metals "$@"'')
-      # It use a hacky way for inject clang to scala-cli without global install
-      (writeScriptBin "scala-cli" ''
-      #!/usr/bin/env bash
-      export PATH=${clang}/bin:$PATH
-      exec ${scala-cli}/bin/scala-cli "$@"
-      '')
+      scala-cli
     ];
   };
 }

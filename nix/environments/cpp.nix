@@ -12,13 +12,14 @@ in
 
   config = lib.mkIf (!cfg.disable) {
     home.packages = with pkgs; [
-      gcc
+      (lib.hiPrio gcc)
       gnumake
       cmake
       glib
       clang-tools
       cmake-language-server
       ninja
+      clang
     ];
   };
 }
