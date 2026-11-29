@@ -6,6 +6,9 @@ import layoutz.Sub
 import io.circe.Decoder
 import io.circe.parser.decode
 import scala.util.chaining.given
+import scala.util.boundary
+import scala.util.boundary.break
+import scala.util.Random
 
 val extractVolumeRegex = "(\\d+)%".r
 
@@ -132,6 +135,19 @@ def changeDefaultSink(name: String) = {
   s"pactl set-default-sink ${name}".!
 }
 
+def stirDefaultSink(names: Seq[String]): Unit = boundary {
+  val n = names.length
+  if (n == 0) {
+    break()
+  }
+
+  val random = new Random()
+  (0 to 20).foreach { _ =>
+    val i = random.nextInt(n)
+    changeDefaultSink(names(i))
+  }
+}
+
 object SoundChangerApp extends layoutz.LayoutzApp[SoundState, String] {
   import layoutz.*
 
@@ -160,7 +176,10 @@ object SoundChangerApp extends layoutz.LayoutzApp[SoundState, String] {
           changeDefaultSink(state.selectedDevice.name)
           getSoundState(state.cursor)
         case "tick" => getSoundState(state.cursor)
-        case _      => state
+        case "stir" =>
+          stirDefaultSink(state.devices.map(_.name))
+          getSoundState(state.cursor)
+        case _ => state
       }
       .pipe { s =>
         s.copy(
@@ -179,6 +198,7 @@ object SoundChangerApp extends layoutz.LayoutzApp[SoundState, String] {
         case Key.Char('l') => Some("right")
         case Key.Char('m') => Some("mute")
         case Key.Char('c') => Some("change")
+        case Key.Char('s') => Some("stir")
         case _             => None
       },
     )

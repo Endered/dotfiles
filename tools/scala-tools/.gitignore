@@ -10,3 +10,4 @@
 /**/target/
 
 .direnv
+*.semanticdb
