@@ -1,6 +1,3 @@
-import bindgen.interface.Binding
-import bindgen.plugin.BindgenMode
-
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
@@ -16,7 +13,6 @@ lazy val commonSettings = Seq(
   nativeConfig ~= {
     _.withLTO(LTO.thin)
       .withMode(Mode.releaseFast)
-      .withGC(GC.boehm)
       .withIncrementalCompilation(true)
   },
 )
@@ -51,15 +47,15 @@ lazy val soundChanger = project
   .settings(
     name := "sound-changer",
     commonSettings,
-    libraryDependencies += "xyz.matthieucourt" %%% "layoutz" % "0.7.0",
-    libraryDependencies += "io.circe" %%% "circe-core" % "0.14.16",
-    libraryDependencies += "io.circe" %%% "circe-generic" % "0.14.16",
-    libraryDependencies += "io.circe" %%% "circe-parser" % "0.14.16",
+    libraryDependencies += "xyz.matthieucourt" %% "layoutz" % "0.7.0",
+    libraryDependencies += "io.circe" %% "circe-core" % "0.14.16",
+    libraryDependencies += "io.circe" %% "circe-generic" % "0.14.16",
+    libraryDependencies += "io.circe" %% "circe-parser" % "0.14.16",
   )
 
 lazy val bluetoothBatteryWatcher = project
   .in(file("bluetooth-battery-watcher"))
-  .enablePlugins(ScalaNativePlugin, BindgenPlugin)
+  .enablePlugins(ScalaNativePlugin)
   .settings(
     name := "bluetoothBatteryWatcher",
     commonSettings,
@@ -73,7 +69,7 @@ lazy val bluetoothBatteryWatcher = project
 
 lazy val libgio = project
   .in(file("libgio"))
-  .enablePlugins(ScalaNativePlugin, BindgenPlugin)
+  .enablePlugins(ScalaNativePlugin)
   .settings(
     name := "libgio",
     commonSettings,

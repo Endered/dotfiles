@@ -1,2 +1,2 @@
-sbt:
-  sbt -mem 4096
+sbt *commands:
+  sbt -mem 4096 {{commands}}

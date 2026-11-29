@@ -77,7 +77,7 @@ in
     unstable-pkgs.tinymist
     unstable-pkgs.typst
     unstable-pkgs.typstyle
-    (builtins.getFlake (builtins.toString ../tools/scala-tools)).packages.x86_64-linux.default
+    (import (builtins.toString ../tools/scala-tools) { pkgs = pkgs; })
     gforth
     just
     qrencode
